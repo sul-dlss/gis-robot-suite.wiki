@@ -12,17 +12,9 @@
 |layer.sbx|binary|Master|✓|✓|✓|spatial index, optional|
 |layer.prj|text/plain|Master|✓|✓|✓|defines projection, optional|
 |layer.cpg|text/plain|Master|✓|✓|✓|defines encoding, optional|
-### Normalized Data
-**Resource (2):** object
-**Label:** Normalized Data
-|file name|type|role|publish|shelve|preserve|notes|
-|-|-|-|-|-|-|-|
-|layer_EPSG_4326.shp|application/vnd.shp|Derivative|✓|✓||reprojected layer.shp|
-|layer_EPSG_4326.shx|application/vnd.shx|Derivative|✓|✓||reprojected layer.shx|
-|layer_EPSG_4326.dbf|application/vnd.dbf|Derivative|✓|✓||reprojected layer.dbf|
-|layer_EPSG_4326.prj|text/plain|Derivative|✓|✓||reprojected layer.prj|
+|index_map.geojson|application/json|Master|✓|✓|✓|index map, optional|
 ### Metadata
-**Resource (3):** object
+**Resource (2):** object
 **Label:** Metadata
 |file name|type|role|publish|shelve|preserve|notes|
 |-|-|-|-|-|-|-|
@@ -31,7 +23,77 @@
 |layer-iso19110.xml|application/xml|Derivative|✓|✓||feature table in ISO 19110 format|
 |layer-fgdc.xml|application/xml|Derivative|✓|✓||metadata in FGDC format|
 ### Preview
-**Resource (4):** preview
+**Resource (3):** preview
+**Label:** Preview
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|prevew.jpg|image/jpeg|Master|✓|✓|✓|can generate automatically|
+## GeoJSON
+### Data
+**Resource (1):** object
+**Label:** Data
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|layer.geojson|application/json|Master|✓|✓|✓|required|
+### Metadata
+**Resource (2):** object
+**Label:** Metadata
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|layer.geojson.xml|application/xml|Master|✓|✓|✓|metadata in ESRI ArcCatalog format|
+|layer-iso19139.xml|application/xml|Derivative|✓|✓||metadata in ISO 19139 format|
+|layer-iso19110.xml|application/xml|Derivative|✓|✓||feature table in ISO 19110 format|
+|layer-fgdc.xml|application/xml|Derivative|✓|✓||metadata in FGDC format|
+### Preview
+**Resource (3):** preview
+**Label:** Preview
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|prevew.jpg|image/jpeg|Master|✓|✓|✓|can generate automatically|
+# Raster
+## GeoTIFF
+### Data
+**Resource (1):** object
+**Label:** Data
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|layer.tif|image/tiff|Master|✓|✓|✓|raster data, required|
+|layer.tfw|text/plain|Master|✓|✓|✓|world file, optional|
+|layer.ovr|binary|Master|✓|✓|✓|pyramid layers, optional|
+|layer.rrd|binary|Master|✓|✓|✓|pyramid layers, optional|
+|layer.aux|binary|Master|✓|✓|✓|auxiliary statistics, optional|
+|layer.aux.xml|application/xml|Master|✓|✓|✓|auxiliary statistics, optional|
+### Metadata
+**Resource (2):** object
+**Label:** Metadata
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|layer.tif.xml|application/xml|Master|✓|✓|✓|metadata in ESRI ArcCatalog format|
+|layer-iso19139.xml|application/xml|Derivative|✓|✓||metadata in ISO 19139 format|
+|layer-fgdc.xml|application/xml|Derivative|✓|✓||metadata in FGDC format|
+### Preview
+**Resource (3):** preview
+**Label:** Preview
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|prevew.jpg|image/jpeg|Master|✓|✓|✓|can generate automatically|
+## COG
+### Data
+**Resource (1):** object
+**Label:** Data
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|layer.tif|image/tiff|Master|✓|✓|✓|required|
+### Metadata
+**Resource (2):** object
+**Label:** Metadata
+|file name|type|role|publish|shelve|preserve|notes|
+|-|-|-|-|-|-|-|
+|layer.tif.xml|application/xml|Master|✓|✓|✓|metadata in ESRI ArcCatalog format|
+|layer-iso19139.xml|application/xml|Derivative|✓|✓||metadata in ISO 19139 format|
+|layer-fgdc.xml|application/xml|Derivative|✓|✓||metadata in FGDC format|
+### Preview
+**Resource (3):** preview
 **Label:** Preview
 |file name|type|role|publish|shelve|preserve|notes|
 |-|-|-|-|-|-|-|
