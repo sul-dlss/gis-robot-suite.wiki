@@ -59,8 +59,11 @@
 |-|-|-|-|-|-|-|
 |layer.tif|image/tiff|Master|✓|✓|✓|raster data, required|
 |layer.tfw|text/plain|Master|✓|✓|✓|world file, optional|
+|layer.prj|text/plain|Master|✓|✓|✓|defines projection, optional|
 |layer.ovr|binary|Master|✓|✓|✓|pyramid layers, optional|
 |layer.rrd|binary|Master|✓|✓|✓|pyramid layers, optional|
+|layer.tif.vat.dbf|binary|Master|✓|✓|✓|value attribute table, optional|
+|layer.tif.vat.cpg|text/plain|Master|✓|✓|✓|defines encoding for value attribute table, optional|
 |layer.aux|binary|Master|✓|✓|✓|auxiliary statistics, optional|
 |layer.aux.xml|application/xml|Master|✓|✓|✓|auxiliary statistics, optional|
 ### Metadata
