@@ -7,6 +7,8 @@ flowchart TD;
     edit1(Edit and Assign Metadata)
     extract1(Extract metadata into XML and preview.jpg)
     package1(Package source data, metadata, and preview.jpg for accessioning)
+
+    subgraph prepdata [Prepare Data]
     in1-->edit1;
     in2-->edit1;
     in3-->edit1;
