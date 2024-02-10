@@ -7,12 +7,15 @@ flowchart TD;
     edit1(Edit and Assign Metadata)
     extract1(Extract metadata into XML and preview.jpg)
     package1(Package source data, metadata, and preview.jpg for accessioning)
+    extractiso1(Extract ISO19319)
 
-    subgraph prepdata [Prepare Data]
-    in1-->edit1;
-    in2-->edit1;
-    in3-->edit1;
-    in4-->edit1;
-    edit1-->extract1;
-    extract1-->package1;
+    subgraph Input
+      direction TB
+        in1-->edit1;
+        in2-->edit1;
+        in3-->edit1;
+        in4-->edit1;
+        edit1-->extract1;
+        extract1-->package1;
+    Input-->extractiso1
 ```
