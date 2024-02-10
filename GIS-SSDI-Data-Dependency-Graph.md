@@ -70,8 +70,17 @@ flowchart TD;
             direction TB
               reproject(Reproject Shapefile or GeoJSON to EPSG:4326)
               project(Read WKT into project file)
-
+              removeExisting(Remove any existing content/data_EPSG_4326.zip)
+              zip(Zip normalized data into content/data_EPSG_4326.zip)
+              copyISO(Copy ISO metadata XML files into content directory)
+              removeTmp(Remove the temp EPSG_4326 directory)
+              removeOutput(Remove the temp EPSG_4326 directory - Bug?)
               reproject-->project
+              project-->removeExisting
+              removeExisting-->zip
+              zip-->copyISO
+              copyISO-->removeTmp
+              removeTmp-->removeOutput
           end
           subgraph normalize-raster
             direction TB
