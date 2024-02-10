@@ -34,9 +34,12 @@ flowchart TD;
           generate-geo-metadata-->generate-mods
       end
       ExtractISO-->Cocina
-      Cocina-->PackageData
+      Cocina-->assign-placenames
+      assigne-placenames-->PackageData
       PackageData-->NormalizeData
       NormalizeData-->ExtractBoundingBox
+      ExgractBoundingBox-->generate-structural
+      generate-structural-->finish-gis-assembly
     end
     subgraph GIS_Delivery
       direction TB
