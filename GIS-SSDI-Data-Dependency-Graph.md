@@ -54,11 +54,17 @@ flowchart TD;
         direction TB
           place(For each subject of place: Lookup geonames URI and add to subject)
       end
+      subgraph package-data
+        direction TB
+          files-to-zip(Find all files for the source layer and extracted XML files)
+          compress(Zip all found files into content/data.zip)
+      end
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
       generate-geo-metadata-->generate-mods
       extract-fgdc-->package-data
       generate-mods-->assign-placenames
+      assign-placenames-->package-data
     end
     subgraph GIS_Delivery
       direction TB
