@@ -84,6 +84,11 @@ flowchart TD;
           end
           subgraph normalize-raster
             direction TB
+              epsg4326-projection{Yes or No}
+              compressOnly(Compress existing projection)
+              reProjectAndCompress(Reproject to EPSG_4326 and compress)
+              epsg4326-projection-->|Yes| compressOnly
+              epsg4326-projection-->|No| reProjectAndCompress
           end
           extractForNormalize-->createTmp
           createTmp-->inputFormat
