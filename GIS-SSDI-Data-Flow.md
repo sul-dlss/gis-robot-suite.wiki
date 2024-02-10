@@ -43,12 +43,12 @@ flowchart TD;
     end
     subgraph GIS_Delivery
       direction TB
-          load-raster
-          load-vector
-          load-geoserver
-          reset-geowebcache
-          finish-gis-delivery-workflow
-          reload-geoserver
+          load-raster-->load-vector
+          load-vector-->load-geoserver
+          load-geoserver-->reset-geowebcache
+          reset-geowebcache-->finish-gis-delivery-workflow
+          finish-gis-delivery-workflow-->reload-geoserver
+          reload-geoserver-->start-accession-workflow
           start-accession-workflow
     end
 
