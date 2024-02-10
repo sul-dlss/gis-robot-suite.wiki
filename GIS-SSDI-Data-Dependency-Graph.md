@@ -84,7 +84,7 @@ flowchart TD;
           end
           subgraph normalize-raster
             direction TB
-              epsg4326-projection{Yes or No}
+              epsg4326-projection{Has existing EPSG_4326 Projection}
               compressOnly(Compress existing projection)
               reProjectAndCompress(Reproject to EPSG_4326 and compress)
               epsg4326-projection-->|Yes| compressOnly
