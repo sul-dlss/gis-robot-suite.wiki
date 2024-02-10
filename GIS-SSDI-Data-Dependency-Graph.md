@@ -60,11 +60,6 @@ flowchart TD;
       generate-geo-metadata-->generate-mods
       extract-fgdc-->package-data
       generate-mods-->assign-placenames
-      assign-placenames-->package-data
-      package-data-->normalize-data
-      normalize-data-->extract-boundingbox
-      extract-boundingbox-->generate-structural
-      generate-structural-->finish-gis-assembly
     end
     subgraph GIS_Delivery
       direction TB
