@@ -24,9 +24,10 @@ flowchart TD;
     subgraph GIS_Assembly
       subgraph ExtractISO
         direction TB
-          extractiso1
-          isvector-->extractiso2
-          extractfgdc
+          extractiso1-->isvector
+          isvector-->|Yes| extractiso2
+          isvector-->|No| extractfgdc
+          extractiso2-->extractfgdc
       end
       subgraph Cocina
         direction TB
