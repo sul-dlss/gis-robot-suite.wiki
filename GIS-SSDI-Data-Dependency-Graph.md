@@ -64,16 +64,20 @@ flowchart TD;
       subgraph normalize-data
         direction TB
           extractForNormalize(Extract content/data.zip to tmpdir/normalize_DRUID)
+          createTmp(Create temporary EPSG_4326 directory)
           inputFormat{Vector or Raster?}
           subgraph normalize-vector
             direction TB
               reproject(Reproject Shapefile or GeoJSON to EPSG:4326)
               project(Read WKT into project file)
+
+              reproject-->project
           end
           subgraph normalize-raster
             direction TB
           end
-          extractForNormalize-->inputFormat
+          extractForNormalize-->createTmp
+          createTmp-->inputFormat
           inputFormat-->|Vector| normalize-vector
           inputFormat-->|Raster| normalize-raster
       end
