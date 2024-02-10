@@ -63,7 +63,7 @@ flowchart TD;
       end
       subgraph normalize-data
         direction TB
-          extractForNormalize(Extract content/data.zip to tmpdir/normalize_DRUID)
+          extractForNormalize(Extract content/data.zip to {tmpdir}/normalize_{DRUID})
           inputFormat{Vector or Raster?}
           subgraph normalize-vector
             direction TB
