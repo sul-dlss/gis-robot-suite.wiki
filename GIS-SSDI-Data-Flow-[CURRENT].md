@@ -25,6 +25,7 @@ flowchart TD;
       subgraph ExtractISO
         direction TB
           extractiso1-->isvector
+          Note right of extractiso1: Something something something
           isvector-->|Yes| extractiso2
           isvector-->|No| extractfgdc
           extractiso2-->extractfgdc
