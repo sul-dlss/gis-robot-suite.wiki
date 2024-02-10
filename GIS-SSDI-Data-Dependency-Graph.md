@@ -59,6 +59,9 @@ flowchart TD;
           files-to-zip(Find all files for the source layer and extracted XML files)
           compress(Zip all found files into content/data.zip)
       end
+      subgraph normalize-data
+        direction TB
+      end
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
       generate-geo-metadata-->generate-mods
