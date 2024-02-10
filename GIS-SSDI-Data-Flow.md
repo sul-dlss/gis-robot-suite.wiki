@@ -34,4 +34,6 @@ flowchart TD;
     end
     Input-->ExtractISO
     Input-->Cocina
+    ExtractISO-->PackageData
+    Cocina-->PackageData
 ```
