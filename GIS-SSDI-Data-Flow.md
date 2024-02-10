@@ -36,4 +36,6 @@ flowchart TD;
     Input-->Cocina
     ExtractISO-->PackageData
     Cocina-->PackageData
+    PackageData-->NormalizeData
+    NormalizeData-->ExtractBoundingBox
 ```
