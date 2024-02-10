@@ -87,8 +87,15 @@ flowchart TD;
               epsg4326-projection{Has existing EPSG_4326 Projection}
               compressOnly(Compress existing projection)
               reProjectAndCompress(Reproject to EPSG_4326 and compress)
+              eightBit{8-Bit?}
+              addAlphaChannel(Add Alpha Channel to projection)
               epsg4326-projection-->|Yes| compressOnly
               epsg4326-projection-->|No| reProjectAndCompress
+              compressOnly-->eightBit
+              reProjectAndCompress-->eightBit
+              eightBit-->|Yes| convertRgb(Convert to RGB)
+              eightBit-->|No| addAlphaChannel
+              convertRgb-->addAlphaChannel
           end
           extractForNormalize-->createTmp
           createTmp-->inputFormat
