@@ -96,6 +96,7 @@ flowchart TD;
               eightBit-->|Yes| convertRgb(Convert to RGB)
               eightBit-->|No| addAlphaChannel
               convertRgb-->addAlphaChannel
+              addAlphaChannel-->computeStats(Compute statistics)
           end
           extractForNormalize-->createTmp
           createTmp-->inputFormat
