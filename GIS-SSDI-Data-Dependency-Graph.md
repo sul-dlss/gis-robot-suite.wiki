@@ -63,6 +63,15 @@ flowchart TD;
       end
       subgraph normalize-data
         direction TB
+          inputFormat{Vector or Raster?}
+          subgraph normalize-vector
+            direction TB
+          end
+          subgraph normalize-raster
+            direction TB
+          end
+          inputFormat-->|Vector| normalize-vector
+          inputFormat-->|Raster| normalize-raster
       end
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
@@ -70,6 +79,7 @@ flowchart TD;
       extract-fgdc-->package-data
       generate-mods-->assign-placenames
       assign-placenames-->package-data
+      package-data-->normalize-data
     end
     subgraph GIS_Delivery
       direction TB
