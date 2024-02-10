@@ -52,7 +52,7 @@ flowchart TD;
       end
       subgraph assign-placenames
         direction TB
-          place(Lookup geonames)
+          place(For each subject of place: Lookup geonames URI and add to subject)
       end
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
