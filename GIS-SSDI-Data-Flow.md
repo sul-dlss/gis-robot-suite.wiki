@@ -35,7 +35,7 @@ flowchart TD;
       end
       ExtractISO-->Cocina
       Cocina-->assign-placenames
-      assigne-placenames-->PackageData
+      assign-placenames-->PackageData
       PackageData-->NormalizeData
       NormalizeData-->ExtractBoundingBox
       ExgractBoundingBox-->generate-structural
