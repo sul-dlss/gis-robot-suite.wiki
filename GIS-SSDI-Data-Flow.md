@@ -38,17 +38,6 @@ flowchart TD;
       PackageData-->NormalizeData
       NormalizeData-->ExtractBoundingBox
     end
-    subgroup GIS_Delivery
-      direction TB
-          load-raster
-          load-vector
-          load-geoserver
-          reset-geowebcache
-          finish-gis-delivery-workflow
-          reload-geoserver
-          start-accession-workflow
-    end
 
     Input-->GIS_Assembly
-    GIS_Assembly-->GIS_Delivery
 ```
