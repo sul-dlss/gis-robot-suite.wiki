@@ -50,10 +50,6 @@ flowchart TD;
         direction TB
           convertISO-->convertMODS
       end
-      subgragh assign-placenames
-        direction TB
-          assignPlace(For each subject of type place lookup up the geonames URI in gazatter.csv)
-      end
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
       generate-geo-metadata-->generate-mods
