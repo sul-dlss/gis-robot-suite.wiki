@@ -111,6 +111,9 @@ flowchart TD;
           createBoundingBoxTmp-->unzipToTmp
           unzipToTmp-->determine-extent
           determine-extent-->check-extent
+          check-extent-->add_extent_to_geographic_subject
+          add_extent_to_geographic_subject-->add_extent_to_project_form
+          add_extent_to_project_form-->remove-temp-dir
       end
       subgraph generate-structural
         direction TB
