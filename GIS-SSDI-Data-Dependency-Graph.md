@@ -28,7 +28,7 @@ flowchart TD;
     subgraph GIS_Assembly
       subgraph extract-iso19139
         direction TB
-          extractiso1>iso1out
+          extractiso1-->iso1out
       end
       subgraph extract-iso19110
         direction TB
@@ -38,7 +38,7 @@ flowchart TD;
       end
       subgraph extract-fgdc
         direction TB
-          extractfgdc>fgdcout
+          extractfgdc-->fgdcout
       end
       subgraph Cocina
         direction TB
