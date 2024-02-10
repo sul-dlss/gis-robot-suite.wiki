@@ -32,9 +32,8 @@ flowchart TD;
       subgraph Cocina
         direction TB
           generate-geo-metadata-->generate-mods
-          structural
       end
-      ExtractISO-->PackageData
+      ExtractISO-->Cocina
       Cocina-->PackageData
       PackageData-->NormalizeData
       NormalizeData-->ExtractBoundingBox
