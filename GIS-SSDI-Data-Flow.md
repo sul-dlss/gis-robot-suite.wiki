@@ -21,21 +21,34 @@ flowchart TD;
         edit1-->extract1
         extract1-->package1
     end
-    subgraph ExtractISO
-      direction TB
-        extractiso1
-        isvector-->extractis2
-        extractfgdc
+    subgraph GIS_Assembly
+      subgraph ExtractISO
+        direction TB
+          extractiso1
+          isvector-->extractis2
+          extractfgdc
+      end
+      subgraph Cocina
+        direction TB
+          descriptive
+          structural
+      end
+      ExtractISO-->PackageData
+      Cocina-->PackageData
+      PackageData-->NormalizeData
+      NormalizeData-->ExtractBoundingBox
     end
-    subgraph Cocina
+    subgroup GIS_Delivery
       direction TB
-        descriptive
-        structural
+          load-raster
+          load-vector
+          load-geoserver
+          reset-geowebcache
+          finish-gis-delivery-workflow
+          reload-geoserver
+          start-accession-workflow
     end
-    Input-->ExtractISO
-    Input-->Cocina
-    ExtractISO-->PackageData
-    Cocina-->PackageData
-    PackageData-->NormalizeData
-    NormalizeData-->ExtractBoundingBox
+
+    Input-->GIS_Assembly
+    GIS_Assembly-->GIS_Delivery
 ```
