@@ -15,6 +15,8 @@ flowchart TD;
     skipiso2[SKIP]
     extractfgdc(Extract FGDC)
     fgdcout[Generate: LAYER-fgdc.xml]
+    convertISO(Convert geographic.iso13139 to MODS)
+    convertMODS(Convert MODS into Cocina descriptive metadata)
 
     subgraph Input
       direction TB
@@ -44,10 +46,15 @@ flowchart TD;
         direction TB
           popCocinaGeo[Copy LAYER-iso19139.xml and LAYER-iso19110.xml into Cocina geographic.iso13139]
       end
+      subgraph generate-mods
+        direction TB
+          convertISO-->convertMODS
+      end
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
-      extract-fgdc-->Cocina
-      Cocina-->assign-placenames
+      generate-geo-metadata-->generate-mods
+      extract-fgdc-->package-data
+      generate-mods-->assign-placenames
       assign-placenames-->package-data
       package-data-->normalize-data
       normalize-data-->extract-boundingbox
