@@ -31,7 +31,7 @@ flowchart TD;
       end
       subgraph Cocina
         direction TB
-          descriptive
+          generate-geo-metadata-->generate-mods
           structural
       end
       ExtractISO-->PackageData
