@@ -109,6 +109,8 @@ flowchart TD;
           createBoundingBoxTmp(Create `extractboundingbox` tmp directory for druid)
           unzipToTmp(Unzip _content/data_EPSG_4326.zip_ to extractboundingbox temp directory)
           createBoundingBoxTmp-->unzipToTmp
+          unzipToTmp-->determine-extent
+          determine-extent-->check-extent
       end
       subgraph generate-structural
         direction TB
