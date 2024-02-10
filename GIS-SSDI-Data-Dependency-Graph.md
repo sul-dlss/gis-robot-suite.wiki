@@ -104,6 +104,15 @@ flowchart TD;
           copyISO-->removeTmp
           removeTmp-->removeOutput
       end
+      subgraph extract-boundingbox
+        direction TB
+      end
+      subgraph generate-structural
+        direction TB
+      end
+      subgraph finish-gis-assembly
+        direction TB
+      end
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
       generate-geo-metadata-->generate-mods
@@ -111,6 +120,9 @@ flowchart TD;
       generate-mods-->assign-placenames
       assign-placenames-->package-data
       package-data-->normalize-data
+      normalize-data-->extract-boundingbox
+      extract-boundingbox-->generate-structural
+      generate-structural-->finish-gis-assembly
     end
     subgraph GIS_Delivery
       direction TB
