@@ -58,6 +58,8 @@ flowchart TD;
         direction TB
           files-to-zip(Find all files for the source layer and extracted XML files)
           compress(Zip all found files into content/data.zip)
+    
+          files-to-zip-->compress
       end
       subgraph normalize-data
         direction TB
