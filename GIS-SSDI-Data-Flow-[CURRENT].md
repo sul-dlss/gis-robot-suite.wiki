@@ -8,6 +8,7 @@ flowchart TD;
     extract1(Extract metadata into XML and preview.jpg)
     package1(Package source data, metadata, and preview.jpg for accessioning)
     extractiso1(Extract ISO19139)
+    extractiso1Note[Creates LAYER-iso139139.xml]
     extractiso2(Extract ISO19110)
     extractfgdc(Extract FGDC)
     isvector{Vector?}
@@ -25,6 +26,7 @@ flowchart TD;
       subgraph ExtractISO
         direction TB
           extractiso1-->isvector
+          extractiso1-->extractiso1Note
           isvector-->|Yes| extractiso2
           isvector-->|No| extractfgdc
           extractiso2-->extractfgdc
