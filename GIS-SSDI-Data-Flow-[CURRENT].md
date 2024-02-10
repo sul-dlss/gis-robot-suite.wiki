@@ -35,10 +35,10 @@ flowchart TD;
       end
       ExtractISO-->Cocina
       Cocina-->assign-placenames
-      assign-placenames-->PackageData
-      PackageData-->NormalizeData
-      NormalizeData-->ExtractBoundingBox
-      ExtractBoundingBox-->generate-structural
+      assign-placenames-->package-data
+      package-data-->normalize-data
+      normalize-data-->extract-boundingbox
+      extract-boundingbox-->generate-structural
       generate-structural-->finish-gis-assembly
     end
     subgraph GIS_Delivery
