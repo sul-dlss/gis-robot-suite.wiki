@@ -21,11 +21,11 @@ flowchart TD;
         edit1-->extract1
         extract1-->package1
     end
-    subgraph Extract
+    subgraph extract(ISO Data Extract)
       direction TB
         extractiso1
         isvector-->extractis2
         extractfgdc
     end
-    Input-->Extract
+    Input-->extract
 ```
