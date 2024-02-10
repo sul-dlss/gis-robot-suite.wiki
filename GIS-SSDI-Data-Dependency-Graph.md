@@ -66,6 +66,7 @@ flowchart TD;
           inputFormat{Vector or Raster?}
           subgraph normalize-vector
             direction TB
+              reproject(Reproject Shapefile or GeoJSON to EPSG:4326)
           end
           subgraph normalize-raster
             direction TB
