@@ -11,9 +11,6 @@ flowchart TD;
     extractiso2(Extract ISO19110)
     extractfgdc(Extract FGDC)
     isvector{Vector?}
-    class Class01 {
-      int chimp
-    }
 
     subgraph Input
       direction TB
