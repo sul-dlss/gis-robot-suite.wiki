@@ -7,7 +7,10 @@ flowchart TD;
     edit1(Edit and Assign Metadata)
     extract1(Extract metadata into XML and preview.jpg)
     package1(Package source data, metadata, and preview.jpg for accessioning)
-    extractiso1(Extract ISO19319)
+    extractiso1(Extract ISO19139)
+    extractiso2(Extract ISO19110)
+    extractfgdc(Extract FGDC)
+    isvector{Vector?}
 
     subgraph Input
       direction TB
@@ -18,5 +21,11 @@ flowchart TD;
         edit1-->extract1
         extract1-->package1
     end
-    Input-->extractiso1
+    subgraph Extract
+      direction TB
+        extractiso1
+        isvector-->extractis2
+        extractfgdc
+    end
+    Input-->Extract
 ```
