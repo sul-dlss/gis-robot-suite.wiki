@@ -7,6 +7,14 @@ flowchart TD;
     edit1(Edit and Assign Metadata)
     extract1(Extract metadata into XML and preview.jpg)
     package1(Package source data, metadata, and preview.jpg for accessioning)
+    extractiso1(Extract ISO19139)
+    iso1out[Generate: LAYER-iso19139.xml]
+    extractiso2(Extract ISO19110)
+    isvector{Vector?}
+    iso2out[Generate: LAYER-iso19110.xml]
+    skipiso2[SKIP]
+    extractfgdc(Extract FGDC)
+    fgdcout[Generate: LAYER-fgdc.xml]
 
     subgraph Input
       direction TB
@@ -20,28 +28,17 @@ flowchart TD;
     subgraph GIS_Assembly
       subgraph extract-iso19139
         direction TB
-          extractiso1(Extract ISO19139)
-          iso1out[Generate: LAYER-iso19139.xml]
-          
           extractiso1>iso1out
       end
       subgraph extract-iso19110
         direction TB
-          extractiso2(Extract ISO19110)
-          isvector{Vector?}
-          iso2out[Generate: LAYER-iso19110.xml]
-          skipiso2[SKIP]
-
           extractiso2-->isvector
           isvector-->|Yes| iso2out
           isvector-->|No| skipiso2
       end
       subgraph extract-fgdc
         direction TB
-          extractfgdc(Extract FGDC)
-          fgdcout[Generate: LAYER-fgdc.xml]
-
-          extractiso2-->fgdcout
+          extractfgdc>fgdcout
       end
       subgraph Cocina
         direction TB
