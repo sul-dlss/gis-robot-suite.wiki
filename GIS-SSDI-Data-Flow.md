@@ -38,7 +38,7 @@ flowchart TD;
       assign-placenames-->PackageData
       PackageData-->NormalizeData
       NormalizeData-->ExtractBoundingBox
-      ExgractBoundingBox-->generate-structural
+      ExtractBoundingBox-->generate-structural
       generate-structural-->finish-gis-assembly
     end
     subgraph GIS_Delivery
