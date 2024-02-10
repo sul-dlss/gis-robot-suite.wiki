@@ -106,7 +106,7 @@ flowchart TD;
       end
       subgraph extract-boundingbox
         direction TB
-          createTmp(Create `extractboundingbox` tmp directory for druid)
+          createBoundingBoxTmp(Create `extractboundingbox` tmp directory for druid)
       end
       subgraph generate-structural
         direction TB
