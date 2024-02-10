@@ -17,7 +17,6 @@ flowchart TD;
     fgdcout[Generate: LAYER-fgdc.xml]
     convertISO(Convert geographic.iso13139 to MODS)
     convertMODS(Convert MODS into Cocina descriptive metadata)
-    assignPlace(For each subject of type place lookup up the geonames URI in gazatter.csv)
 
     subgraph Input
       direction TB
