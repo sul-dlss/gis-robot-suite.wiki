@@ -25,7 +25,7 @@ flowchart TD;
       subgraph ExtractISO
         direction TB
           extractiso1
-          isvector-->extractis2
+          isvector-->extractiso2
           extractfgdc
       end
       subgraph Cocina
