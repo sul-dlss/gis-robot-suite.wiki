@@ -25,7 +25,7 @@ flowchart TD;
       subgraph ExtractISO
         direction TB
           extractiso1-->isvector
-          extractiso1--A(Produces LAYER-iso13139.xml)
+          extractiso1-->A(Produces LAYER-iso13139.xml)
           isvector-->|Yes| extractiso2
           isvector-->|No| extractfgdc
           extractiso2-->extractfgdc
