@@ -50,6 +50,10 @@ flowchart TD;
         direction TB
           convertISO-->convertMODS
       end
+      subgraph assign-placenames
+        direction TB
+          place(Lookup geonames)
+      end
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
       generate-geo-metadata-->generate-mods
