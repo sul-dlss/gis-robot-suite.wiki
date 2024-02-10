@@ -40,12 +40,12 @@ flowchart TD;
         direction TB
           extractfgdc-->fgdcout
       end
-      subgraph Cocina
+      subgraph generate-geo-metadata
         direction TB
-          generate-geo-metadata-->generate-mods
+          popCocinaGeo[Copy LAYER-iso19139.xml and LAYER-iso19110.xml into Cocina geographic.iso13139]
       end
-      extract-iso19139-->Cocina
-      extract-iso19110-->Cocina
+      extract-iso19139-->generate-geo-metadata
+      extract-iso19110-->generate-geo-metadata
       extract-fgdc-->Cocina
       Cocina-->assign-placenames
       assign-placenames-->package-data
