@@ -18,22 +18,38 @@ flowchart TD;
         extract1-->package1
     end
     subgraph GIS_Assembly
-      subgraph ExtractISO
+      subgraph extract-iso19139
         direction TB
           extractiso1(Extract ISO19139)
+          iso1out[Generate: LAYER-iso19139.xml]
+          
+          extractiso1>iso1out
+      end
+      subgraph extract-iso19110
+        direction TB
           extractiso2(Extract ISO19110)
-          extractfgdc(Extract FGDC)
           isvector{Vector?}
-          extractiso1-->isvector
-          isvector-->|Yes| extractiso2
-          isvector-->|No| extractfgdc
-          extractiso2-->extractfgdc
+          iso2out[Generate: LAYER-iso19110.xml]
+          skipiso2[SKIP]
+
+          extractiso2-->isvector
+          isvector-->|Yes| iso2out
+          isvector-->|No| skipiso2
+      end
+      subgraph extract-fgdc
+        direction TB
+          extractfgdc(Extract FGDC)
+          fgdcout[Generate: LAYER-fgdc.xml]
+
+          extractiso2-->fgdcout
       end
       subgraph Cocina
         direction TB
           generate-geo-metadata-->generate-mods
       end
-      ExtractISO-->Cocina
+      extract-iso19139-->Cocina
+      extract-iso19110-->Cocina
+      extract-fgdc-->Cocina
       Cocina-->assign-placenames
       assign-placenames-->package-data
       package-data-->normalize-data
