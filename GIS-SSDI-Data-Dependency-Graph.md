@@ -146,6 +146,18 @@ flowchart TD;
             unzipNormalized-->rsync1
             rsync1-->rsync2
         end
+        subgraph load-vector
+          direction TB
+            isVector{Is cocina_object.mediaType a Shapefile or GeoJSON}
+            unzipNormalizedV(Extract derivative 4326 normalized content)
+            shp2pgsql(Run shp2pgsql on input file)
+            load(Use psql to load data into PostGIS)
+            skipIt(SKIP)
+            isVector-->|Yes| unzipNormalizedV
+            isVector-->|No| skipIt
+            unzipNormalizedV-->shp2pgsql
+            shp2pgsql-->load
+        end
         load-raster-->load-vector
         load-vector-->load-geoserver
         load-geoserver-->reset-geowebcache
