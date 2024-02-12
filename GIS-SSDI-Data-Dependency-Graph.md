@@ -134,13 +134,25 @@ flowchart TD;
     end
     subgraph GIS_Delivery
       direction TB
-          load-raster-->load-vector
-          load-vector-->load-geoserver
-          load-geoserver-->reset-geowebcache
-          reset-geowebcache-->finish-gis-delivery-workflow
-          finish-gis-delivery-workflow-->reload-geoserver
-          reload-geoserver-->start-accession-workflow
-          start-accession-workflow
+        subgraph load-raster
+          direction TB
+            isRaster{Is cocina_object.mediaType "image/tiff"}
+            unzipNormalized(Extract derivative 4326 normalized content)
+            rsync1(rsync tiff image to geohydra server)
+            rsync2(rsync tif.aux.xml to geohydra server)
+            skipIt(SKIP)
+            isRaster-->|Yes| unzipNormalized
+            isRaster-->|No| skipIt
+            unzipNormalized-->rsync1
+            rsync1-->rsync2
+        end
+        load-raster-->load-vector
+        load-vector-->load-geoserver
+        load-geoserver-->reset-geowebcache
+        reset-geowebcache-->finish-gis-delivery-workflow
+        finish-gis-delivery-workflow-->reload-geoserver
+        reload-geoserver-->start-accession-workflow
+        start-accession-workflow
     end
 
     Input-->GIS_Assembly
