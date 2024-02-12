@@ -152,9 +152,9 @@ flowchart TD;
             unzipNormalizedV(Extract derivative 4326 normalized content)
             shp2pgsql(Run shp2pgsql on input file)
             load(Use psql to load data into PostGIS)
-            skipIt(SKIP)
+            skipItV(SKIP)
             isVector-->|Yes| unzipNormalizedV
-            isVector-->|No| skipIt
+            isVector-->|No| skipItV
             unzipNormalizedV-->shp2pgsql
             shp2pgsql-->load
         end
