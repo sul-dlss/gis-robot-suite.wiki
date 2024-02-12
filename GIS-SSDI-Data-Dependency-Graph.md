@@ -136,7 +136,7 @@ flowchart TD;
       direction TB
         subgraph load-raster
           direction TB
-            isRaster{Is cocina_object.mediaType "image/tiff"}
+            isRaster{Is cocina_object.mediaType image/tiff}
             unzipNormalized(Extract derivative 4326 normalized content)
             rsync1(rsync tiff image to geohydra server)
             rsync2(rsync tif.aux.xml to geohydra server)
