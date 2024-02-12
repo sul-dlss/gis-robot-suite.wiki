@@ -1,9 +1,9 @@
 ```mermaid
 flowchart TD;
-    in1(Shapefile)
-    in2(GeoJSON)
-    in3(GeoTIFF)
-    in4(ArcGRID)
+    in1{{Shapefile}}
+    in2{{GeoJSON}}
+    in3{{GeoTIFF}}
+    in4{{ArcGRID}}
     edit1(Edit and Assign Metadata)
     extract1(Extract metadata into XML and preview.jpg)
     package1(Package source data, metadata, and preview.jpg for accessioning)
