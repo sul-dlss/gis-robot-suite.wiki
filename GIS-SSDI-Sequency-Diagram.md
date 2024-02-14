@@ -1,3 +1,5 @@
+## Preparing data for assembly and accessioning
+
 ```mermaid
 sequenceDiagram
     Depositor->>Accessioner: Source data
@@ -7,3 +9,7 @@ sequenceDiagram
     Scripts->>Package: preview.jpg
     Scripts->>Package: source data
 ```
+
+## Robots
+
+### Assembly
