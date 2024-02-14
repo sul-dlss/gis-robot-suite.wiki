@@ -3,7 +3,7 @@
 ```mermaid
 sequenceDiagram
     Depositor->>Accessioner: Source data
-    Note over Depositor,Accessioner: One of Shapefile, GeoJSON, GeoTIFF, ArcGIS
+    Note over Depositor,Accessioner: One of:<br />Shapefile, GeoJSON, GeoTIFF, ArcGIS
     Accessioner->>Scripts: Prepare metadata
     Scripts->>Package: {LAYER}.xml (metadata)
     Scripts->>Package: preview.jpg
