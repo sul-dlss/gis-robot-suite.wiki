@@ -25,5 +25,6 @@ sequenceDiagram
         Source->>ISO 19110: Extract ISO 19110 metadata
     end
     ISO 19319->>Geo Metadata: Set geo metadata
+    ISO 19319->>Cocina: Extract to Cocina
     ISO 19110->>Geo Metadata: Set geo metadata
 ```
