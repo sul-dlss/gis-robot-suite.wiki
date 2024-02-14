@@ -1,4 +1,5 @@
 ```mermaid
 sequenceDiagram
-    Depositor->>Accessioner
+    Depositor->>Accessioner: Source data
+    Note over Depositor,Accessioner: One of Shapefile, GeoJSON, GeoTIFF, ArcGIS
 ```
