@@ -13,3 +13,8 @@ sequenceDiagram
 ## Robots
 
 ### Assembly
+
+```mermaid
+sequenceDiagram
+    Source->>ISO 19319: Extract ISO 19319 metadata
+```
