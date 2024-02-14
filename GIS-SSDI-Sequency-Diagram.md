@@ -33,4 +33,8 @@ sequenceDiagram
     ISO 19319->>Package: Package ISO 19319 metadata
     ISO 19110->>Package: Package ISO 19110 metadata
     FGDC->>Package: Package ISO 19110 metadata
+    Package->>Normalize: Normalize
+    Normalize->>Bounding Box: Extract Bounding Box
+    Bounding Box->>Structural: Generate Structural metadata
+    Structural->>Finish: Finish GIS Assembly
 ```
