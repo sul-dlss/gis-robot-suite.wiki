@@ -21,4 +21,7 @@ sequenceDiagram
     and Source to FGDC
         Source->>FGDC: Extract FGDC metadata
     end
+    par For Vector input
+        Source->>ISO 19110: Extract ISO 19110 metadata
+    end
 ```
