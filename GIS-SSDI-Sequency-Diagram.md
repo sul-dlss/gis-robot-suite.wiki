@@ -16,7 +16,7 @@ sequenceDiagram
 
 ```mermaid
 sequenceDiagram
-    par Source to ISO 19319
+    par For all input
         Source->>ISO 19319: Extract ISO 19319 metadata
     and Source to FGDC
         Source->>FGDC: Extract FGDC metadata
