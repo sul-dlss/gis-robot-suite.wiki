@@ -24,4 +24,6 @@ sequenceDiagram
     par For Vector input
         Source->>ISO 19110: Extract ISO 19110 metadata
     end
+    ISO 19319->>Geo Metadata
+    ISO 19110->>Geo Metadata
 ```
