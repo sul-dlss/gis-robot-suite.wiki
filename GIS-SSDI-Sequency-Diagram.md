@@ -1,5 +1,5 @@
 ```mermaid
 sequenceDiagram
-    Alice->>Bob: Hello Bob, how are you?
-    Bob->>Alice: Fine, thank you
+    Vector->>Accessioner: Shapefile or GeoGJSON
+    Raster->>Accessioner: GeoTIF ArcGrid
 ```
