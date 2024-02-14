@@ -28,6 +28,7 @@ sequenceDiagram
     Note over ISO 19319,Geo Metadata: LAYER-iso19139.xml
     ISO 19319->>Cocina: Extract to Cocina
     ISO 19110->>Geo Metadata: Set geo metadata
+    Note over ISO 19110,Geo Metadata: LAYER-iso19110.xml
     Cocina->>Assign: Assign place names
     ISO 19319->>Package: Package ISO 19319 metadata
     ISO 19110->>Package: Package ISO 19110 metadata
