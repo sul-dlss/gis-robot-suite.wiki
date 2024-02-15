@@ -12,7 +12,7 @@
 |layer.sbx|binary|Master|✓|✓|✓|spatial index, optional|
 |layer.prj|text/plain|Master|✓|✓|✓|defines projection, optional|
 |layer.cpg|text/plain|Master|✓|✓|✓|defines encoding, optional|
-|index_map.geojson|application/json|Master|✓|✓|✓|index map, optional|
+|index_map.geojson|application/geo+json|Master|✓|✓|✓|index map, optional|
 ### Metadata
 **Resource (2):** object
 **Label:** Metadata
@@ -34,7 +34,7 @@
 **Label:** Data
 |file name|type|role|publish|shelve|preserve|notes|
 |-|-|-|-|-|-|-|
-|layer.geojson|application/json|Master|✓|✓|✓|required|
+|layer.geojson|application/geo+json|Master|✓|✓|✓|required|
 ### Metadata
 **Resource (2):** object
 **Label:** Metadata
