@@ -41,7 +41,7 @@ flowchart TD;
         end
         subgraph extract-fgdc
           direction TB
-            extractfgdc-->fgdcout
+            extractfgdc-->|>fgdc.xml]|fgdcout
         end
       end
       subgraph generate-geo-metadata
