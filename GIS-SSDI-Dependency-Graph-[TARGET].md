@@ -41,7 +41,7 @@ flowchart TD;
         end
         subgraph extract-fgdc
           direction TB
-            extractfgdc-->|>fgdc.xml]|fgdcout
+            extractfgdc-->fgdcout
         end
       end
       subgraph generate-geo-metadata
@@ -126,7 +126,7 @@ flowchart TD;
       extract-iso19139-->generate-geo-metadata
       extract-iso19110-->generate-geo-metadata
       generate-geo-metadata-->generate-mods
-      extract-fgdc-->package-data
+      extract-fgdc-->|fgdc.xml|package-data
       generate-mods-->assign-placenames
       assign-placenames-->package-data
       package-data-->normalize-data
