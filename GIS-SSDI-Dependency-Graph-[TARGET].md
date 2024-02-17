@@ -28,19 +28,21 @@ flowchart TD;
         extract1-->package1
     end
     subgraph GIS_Assembly
-      subgraph extract-iso19139
-        direction TB
-          extractiso1-->iso1out
-      end
-      subgraph extract-iso19110
-        direction TB
-          extractiso2-->isvector
-          isvector-->|Yes| iso2out
-          isvector-->|No| skipiso2
-      end
-      subgraph extract-fgdc
-        direction TB
-          extractfgdc-->fgdcout
+      subgraph extract-metadata
+        subgraph extract-iso19139
+          direction TB
+            extractiso1-->iso1out
+        end
+        subgraph extract-iso19110
+          direction TB
+            extractiso2-->isvector
+            isvector-->|Yes| iso2out
+            isvector-->|No| skipiso2
+        end
+        subgraph extract-fgdc
+          direction TB
+            extractfgdc-->fgdcout
+        end
       end
       subgraph generate-geo-metadata
         direction TB
