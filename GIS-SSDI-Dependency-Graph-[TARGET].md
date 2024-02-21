@@ -27,9 +27,15 @@
 flowchart TD;
     subgraph GIS_Assembly
       subgraph extract-metadata
-        extract-iso19139[Extract ISO19139 metadata]
-        extract-iso19110[Extract ISO19110 metadata from vector files]
-        extract-fgdc[Extract FGDC metadata]
+        subgraph all-input
+          direction TB
+            extract-iso19139[Extract ISO19139 metadata]
+            extract-fgdc[Extract FGDC metadata]
+        end
+        subgraph vector(Vector input)
+          direction TB
+            extract-iso19110[Extract ISO19110 metadata from vector files]
+        end
       end
       subgraph generate-tag
         direction TB
@@ -70,7 +76,6 @@ flowchart TD;
       end
       extract-metadata-->generate-tag
       generate-tag-->generate-mods
-      extract-fgdc-->|fgdc.xml|package-data
       generate-mods-->assign-placenames
       assign-placenames-->normalize-data
       normalize-data-->extract-boundingbox
