@@ -1,5 +1,7 @@
+## Data preparation
+
 ```mermaid
-flowchart TD;
+  flowchart TD;
     in1{{Shapefile}}
     in2{{GeoJSON}}
     in3{{GeoTIFF}}
@@ -7,6 +9,22 @@ flowchart TD;
     edit1(Edit and Assign Metadata)
     extract1(Extract metadata into XML and preview.jpg)
     package1(Package source data, metadata, and preview.jpg for accessioning)
+
+    subgraph Input
+      direction TB
+        in1-->edit1
+        in2-->edit1
+        in3-->edit1
+        in4-->edit1
+        edit1-->extract1
+        extract1-->package1
+    end
+```
+
+## GIS Assembly workflow
+
+```mermaid
+flowchart TD;
     extractiso1(Extract ISO19139)
     iso1out[Generate: LAYER-iso19139.xml]
     extractiso2(Extract ISO19110)
@@ -18,15 +36,6 @@ flowchart TD;
     convertISO(Convert geographic.iso13139 to MODS)
     convertMODS(Convert MODS into Cocina descriptive metadata)
 
-    subgraph Input
-      direction TB
-        in1-->edit1
-        in2-->edit1
-        in3-->edit1
-        in4-->edit1
-        edit1-->extract1
-        extract1-->package1
-    end
     subgraph GIS_Assembly
       subgraph extract-metadata
         subgraph extract-iso19139
@@ -134,6 +143,11 @@ flowchart TD;
       extract-boundingbox-->generate-structural
       generate-structural-->finish-gis-assembly
     end
+```
+
+## GIS Delivery workflow
+
+```mermaid
     subgraph GIS_Delivery
       direction TB
         subgraph load-raster
@@ -168,7 +182,4 @@ flowchart TD;
         reload-geoserver-->start-accession-workflow
         start-accession-workflow
     end
-
-    Input-->GIS_Assembly
-    GIS_Assembly-->GIS_Delivery
 ```
