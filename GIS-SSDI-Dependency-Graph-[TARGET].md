@@ -59,14 +59,11 @@ flowchart TD;
       end
       subgraph extract-boundingbox
         direction TB
-          createBoundingBoxTmp(Create `extractboundingbox` tmp directory for druid)
-          unzipToTmp(Unzip _content/data_EPSG_4326.zip_ to extractboundingbox temp directory)
-          createBoundingBoxTmp-->unzipToTmp
-          unzipToTmp-->determine-extent
-          determine-extent-->check-extent
-          check-extent-->add_extent_to_geographic_subject
-          add_extent_to_geographic_subject-->add_extent_to_project_form
-          add_extent_to_project_form-->remove-temp-dir
+          verify-boundingbox[Verify bounding box]
+          add-boundingbox[Add bounding box to geographic subject]
+          add-projection[Add bouding box to projection form]
+          verify-boundingbox-->add-boundingbox
+          add-boundingbox-->add-projection
       end
       subgraph generate-structural
         direction TB
