@@ -84,30 +84,31 @@ flowchart TD;
 ## GIS Delivery workflow
 
 ```mermaid
+flowchart TD;
     subgraph GIS_Delivery
       direction TB
         subgraph load-raster
           direction TB
             isRaster{Is cocina_object.mediaType image/tiff}
-            unzipNormalized(Extract derivative 4326 normalized content)
+            normalizedata(Generate EPSG4326 normalized content)
             rsync1(rsync tiff image to geohydra server)
             rsync2(rsync tif.aux.xml to geohydra server)
             skipIt(SKIP)
-            isRaster-->|Yes| unzipNormalized
+            isRaster-->|Yes| normalizedata
             isRaster-->|No| skipIt
-            unzipNormalized-->rsync1
+            normalizedata-->rsync1
             rsync1-->rsync2
         end
         subgraph load-vector
           direction TB
             isVector{Is cocina_object.mediaType a Shapefile or GeoJSON}
-            unzipNormalizedV(Extract derivative 4326 normalized content)
+            normalizedataV(Generate EPSG4326 normalized content)
             shp2pgsql(Run shp2pgsql on input file)
             load(Use psql to load data into PostGIS)
             skipItV(SKIP)
-            isVector-->|Yes| unzipNormalizedV
+            isVector-->|Yes| normalizedataV
             isVector-->|No| skipItV
-            unzipNormalizedV-->shp2pgsql
+            normalizedataV-->shp2pgsql
             shp2pgsql-->load
         end
         load-raster-->load-vector
