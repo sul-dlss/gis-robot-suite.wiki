@@ -25,31 +25,11 @@
 
 ```mermaid
 flowchart TD;
-    extractiso1(Extract ISO19139)
-    iso1out[Generate: LAYER-iso19139.xml]
-    extractiso2(Extract ISO19110)
-    isvector{Vector?}
-    iso2out[Generate: LAYER-iso19110.xml]
-    skipiso2[SKIP]
-    extractfgdc(Extract FGDC)
-    fgdcout[Generate: LAYER-fgdc.xml]
-
     subgraph GIS_Assembly
       subgraph extract-metadata
-        subgraph extract-iso19139
-          direction TB
-            extractiso1-->iso1out
-        end
-        subgraph extract-iso19110
-          direction TB
-            extractiso2-->isvector
-            isvector-->|Yes| iso2out
-            isvector-->|No| skipiso2
-        end
-        subgraph extract-fgdc
-          direction TB
-            extractfgdc-->fgdcout
-        end
+        extract-iso19139[Extract ISO19139 metadata]
+        extract-iso19110[Extract ISO19110 metadata from vector files]
+        extract-fgdc[Extract FGDC metadata]
       end
       subgraph generate-tag
         direction TB
