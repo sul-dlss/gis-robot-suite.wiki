@@ -32,7 +32,7 @@ flowchart TD;
             extract-iso19139[Extract ISO19139 metadata]
             extract-fgdc[Extract FGDC metadata]
         end
-        subgraph vector(Vector input)
+        subgraph vector
           direction TB
             extract-iso19110[Extract ISO19110 metadata from vector files]
         end
