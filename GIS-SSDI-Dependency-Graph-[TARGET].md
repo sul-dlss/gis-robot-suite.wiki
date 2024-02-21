@@ -33,8 +33,6 @@ flowchart TD;
     skipiso2[SKIP]
     extractfgdc(Extract FGDC)
     fgdcout[Generate: LAYER-fgdc.xml]
-    convertISO(Convert geographic.iso13139 to MODS)
-    convertMODS(Convert MODS into Cocina descriptive metadata)
 
     subgraph GIS_Assembly
       subgraph extract-metadata
@@ -53,67 +51,25 @@ flowchart TD;
             extractfgdc-->fgdcout
         end
       end
-      subgraph generate-geo-metadata
+      subgraph generate-tag
         direction TB
-          popCocinaGeo[Copy LAYER-iso19139.xml and LAYER-iso19110.xml into Cocina geographic.iso13139]
+          assignTag[Assign 'Dataset : GIS' administrative tag]
       end
       subgraph generate-mods
         direction TB
-          convertISO-->convertMODS
+          popCocinaGeo[Extract metadata from LAYER-iso19139.xml into Cocina descriptive metadata]
       end
       subgraph assign-placenames
         direction TB
           place(For each subject of place: Lookup geonames URI and add to subject)
       end
-      subgraph package-data
-        direction TB
-          files-to-zip(Find all files for the source layer and extracted XML files)
-          compress(Zip all found files into content/data.zip)
-    
-          files-to-zip-->compress
-      end
       subgraph normalize-data
         direction TB
-          extractForNormalize(Extract content/data.zip to tmpdir/normalize_DRUID)
-          createTmp(Create temporary EPSG_4326 directory)
-          inputFormat{Vector or Raster?}
-          removeExisting(Remove any existing content/data_EPSG_4326.zip)
-          zip(Zip normalized data into content/data_EPSG_4326.zip)
-          copyISO(Copy ISO metadata XML files into content directory)
-          removeTmp(Remove the temp EPSG_4326 directory)
-          removeOutput(Remove the temp EPSG_4326 directory - Bug?)
-          subgraph normalize-vector
-            direction TB
-              reproject(Reproject Shapefile or GeoJSON to EPSG:4326)
-              project(Read WKT into project file)
-              reproject-->project
-          end
-          subgraph normalize-raster
-            direction TB
-              epsg4326-projection{Has existing EPSG_4326 Projection}
-              compressOnly(Compress existing projection)
-              reProjectAndCompress(Reproject to EPSG_4326 and compress)
-              eightBit{8-Bit?}
-              addAlphaChannel(Add Alpha Channel to projection)
-              epsg4326-projection-->|Yes| compressOnly
-              epsg4326-projection-->|No| reProjectAndCompress
-              compressOnly-->eightBit
-              reProjectAndCompress-->eightBit
-              eightBit-->|Yes| convertRgb(Convert to RGB)
-              eightBit-->|No| addAlphaChannel
-              convertRgb-->addAlphaChannel
-              addAlphaChannel-->computeStats(Compute statistics)
-          end
-          extractForNormalize-->createTmp
-          createTmp-->inputFormat
-          inputFormat-->|Vector| normalize-vector
-          inputFormat-->|Raster| normalize-raster
-          normalize-vector-->removeExisting
-          normalize-raster-->removeExisting
-          removeExisting-->zip
-          zip-->copyISO
-          copyISO-->removeTmp
-          removeTmp-->removeOutput
+          copy-metadata(Copy metadata to content directory)
+          copy-data(Copy data to content directory)
+          copy-thumbnail(Copy preview.jpg to content directory)
+          copy-metadata-->copy-data
+          copy-data-->copy-thumbnail
       end
       subgraph extract-boundingbox
         direction TB
@@ -132,13 +88,11 @@ flowchart TD;
       subgraph finish-gis-assembly
         direction TB
       end
-      extract-iso19139-->generate-geo-metadata
-      extract-iso19110-->generate-geo-metadata
-      generate-geo-metadata-->generate-mods
+      extract-metadata-->generate-tag
+      generate-tag-->generate-mods
       extract-fgdc-->|fgdc.xml|package-data
       generate-mods-->assign-placenames
-      assign-placenames-->package-data
-      package-data-->normalize-data
+      assign-placenames-->normalize-data
       normalize-data-->extract-boundingbox
       extract-boundingbox-->generate-structural
       generate-structural-->finish-gis-assembly
