@@ -41,21 +41,13 @@ flowchart TD;
         direction TB
           assignTag[Assign 'Dataset : GIS' administrative tag]
       end
-      subgraph generate-mods
+      subgraph generate-descriptive
         direction TB
           popCocinaGeo[Extract metadata from LAYER-iso19139.xml into Cocina descriptive metadata]
       end
       subgraph assign-placenames
         direction TB
           place(For each subject of place: Lookup geonames URI and add to subject)
-      end
-      subgraph normalize-data
-        direction TB
-          copy-metadata(Copy metadata to content directory)
-          copy-data(Copy data to content directory)
-          copy-thumbnail(Copy preview.jpg to content directory)
-          copy-metadata-->copy-data
-          copy-data-->copy-thumbnail
       end
       subgraph extract-boundingbox
         direction TB
@@ -74,8 +66,7 @@ flowchart TD;
       extract-metadata-->generate-tag
       generate-tag-->generate-mods
       generate-mods-->assign-placenames
-      assign-placenames-->normalize-data
-      normalize-data-->extract-boundingbox
+      assign-placenames-->extract-boundingbox
       extract-boundingbox-->generate-structural
       generate-structural-->finish-gis-assembly
     end
