@@ -64,8 +64,8 @@ flowchart TD;
         direction TB
       end
       extract-metadata-->generate-tag
-      generate-tag-->generate-mods
-      generate-mods-->assign-placenames
+      generate-tag-->generate-descriptive
+      generate-descriptive-->assign-placenames
       assign-placenames-->extract-boundingbox
       extract-boundingbox-->generate-structural
       generate-structural-->finish-gis-assembly
